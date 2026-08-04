@@ -1,41 +1,74 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { FaSignOutAlt } from "react-icons/fa";
 
 function Navbar() {
+  const navigate = useNavigate();
+  const token = localStorage.getItem("token");
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    localStorage.removeItem("latestToken");
+
+    navigate("/login");
+  };
+
   return (
     <nav className="navbar">
-      <h2 className="logo">
-      QueueLess Pro
-      </h2>
 
-      <div>
-        <Link to="/">
-          <button className="nav-btn">Home</button>
-        </Link>
-
-        <Link to="/book">
-          <button className="nav-btn">Book Token</button>
-        </Link>
-
-        <Link to="/dashboard">
-          <button className="nav-btn">Dashboard</button>
-        </Link>
-
-        <Link to="/admin">
-          <button className="nav-btn">Admin</button>
-        </Link>
-
-        <Link to="/queue-status">
-          <button className="nav-btn">Queue Status</button>
-        </Link>
-
-        <Link to="/my-tokens">
-          <button className="nav-btn">My Tokens</button>
-        </Link>
-
-        <Link to="/login">
-          <button className="nav-btn">Login</button>
-        </Link>
+      <div className="logo">
+        Queue<span>Less</span> Pro
       </div>
+
+      <ul className="nav-links">
+
+  <li>
+    <Link to="/">Home</Link>
+  </li>
+
+  {token ? (
+    <>
+      <li>
+        <Link to="/book">Book Token</Link>
+      </li>
+
+      <li>
+        <Link to="/dashboard">Dashboard</Link>
+      </li>
+
+      <li>
+        <Link to="/queue-status">Queue</Link>
+      </li>
+
+      <li>
+        <Link to="/my-tokens">My Tokens</Link>
+      </li>
+
+      <li>
+        <Link to="/admin">Admin</Link>
+      </li>
+    </>
+  ) : (
+    <>
+      <li>
+        <Link to="/login">Login</Link>
+      </li>
+
+      <li>
+        <Link to="/register">Register</Link>
+      </li>
+    </>
+  )}
+
+</ul>
+
+      {token && (
+  <button className="logout-btn" onClick={handleLogout}>
+    <FaSignOutAlt />
+    Logout
+  </button>
+)}
+
     </nav>
   );
 }

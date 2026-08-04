@@ -1,69 +1,109 @@
 import { Link } from "react-router-dom";
-import { FaClock, FaTicketAlt } from "react-icons/fa";
+import {
+  FaHospital,
+  FaUniversity,
+  FaSchool,
+  FaCut,
+  FaBuilding,
+  FaArrowRight,
+} from "react-icons/fa";
+
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+import queueImage from "../assets/queue.png";
+
+import "../style.css";
+
 function Home() {
   return (
-    <div>
-      <nav className="navbar">
-        <h2>QueueLess Pro</h2>
-        <div>
-          <Link to="/login">
-            <button className="nav-btn">Login</button>
+    <>
+      <Navbar />
+
+      <section className="landing">
+
+        <div className="left">
+
+          <span className="badge">
+            Smart • Fast • Efficient
+          </span>
+
+          <h1>
+            Queue<span>Less</span> Pro
+          </h1>
+
+          <h2>
+            Smart Queue Management System
+          </h2>
+
+          <p>
+            Skip the waiting, not the service.
+            Book your token online and manage
+            queues digitally with ease.
+          </p>
+
+          <Link to="/book">
+            <button className="startBtn">
+              Book Token Now
+              <FaArrowRight />
+            </button>
           </Link>
 
-          <Link to="/register">
-            <button className="nav-btn register">Register</button>
-          </Link>
         </div>
 
-        
+        <div className="right">
 
-      </nav>
+          <img
+            src={queueImage}
+            alt="Queue Illustration"
+          />
 
-      <section className="hero">
-        <h1><FaClock/>
-        Manage Your Waiting Time
-        Without Standing in Long Queues.
-        </h1>
-
-        
-        <p>
-        Book queue tokens online for hospitals,
-        banks, colleges, salons and government offices.
-        </p>
-
-        <Link to="/book">
-          <button className="book-btn"><FaClock />Book Token</button>
-        </Link>
-
-        <Link to="/dashboard">
-          <button
-            className="book-btn"
-            style={{ marginLeft: "15px", background: "#16a34a" }}
-          >
-            View Dashboard →
-          </button>
-        </Link>
-      </section>
-
-      <section className="features">
-
-        <div className="card">
-          <h3>Online Token</h3>
-          <p>Book your token from anywhere.</p>
-        </div>
-
-        <div className="card">
-          <h3>Live Queue</h3>
-          <p>Check your queue position in real time.</p>
-        </div>
-
-        <div className="card">
-          <h3>Fast Service</h3>
-          <p>No waiting in long physical lines.</p>
         </div>
 
       </section>
-    </div>
+
+      <section className="services">
+
+        <h2>Organizations Supported</h2>
+
+        <div className="service-grid">
+
+          <div className="service-card">
+            <FaHospital />
+            <h3>Hospital</h3>
+            <p>Digital OPD Queue</p>
+          </div>
+
+          <div className="service-card">
+            <FaUniversity />
+            <h3>Bank</h3>
+            <p>Banking Queue</p>
+          </div>
+
+          <div className="service-card">
+            <FaSchool />
+            <h3>College</h3>
+            <p>Student Service</p>
+          </div>
+
+          <div className="service-card">
+            <FaCut />
+            <h3>Salon</h3>
+            <p>Appointment Queue</p>
+          </div>
+
+          <div className="service-card">
+            <FaBuilding />
+            <h3>Government</h3>
+            <p>Public Services</p>
+          </div>
+
+        </div>
+
+      </section>
+
+      <Footer />
+
+    </>
   );
 }
 

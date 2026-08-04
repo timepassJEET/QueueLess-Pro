@@ -1,4 +1,5 @@
-import { useState } from "react";
+import API from "../api/authApi";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 function Login() {
@@ -7,31 +8,46 @@ function Login() {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
+  useEffect(() => {
+  if (localStorage.getItem("token")) {
+    navigate("/dashboard");
+  }
+}, [navigate]);
+
   const handleLogin = async () => {
+  try {
     setLoading(true);
-    const response = await fetch("http://localhost:5000/api/auth/login", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        email,
-        password,
-      }),
+
+    const response = await API.post("/auth/login", {
+      email,
+      password,
     });
 
-    const data = await response.json();
+    const data = response.data;
 
     setLoading(false);
 
     alert(data.message);
 
     if (data.success) {
-      console.log(data.user);
+      // Save JWT Token
+      localStorage.setItem("token", data.token);
+
+      // Save logged-in user
+      localStorage.setItem("user", JSON.stringify(data.user));
+
+      
+
       navigate("/dashboard");
     }
-  };
+  } catch (error) {
+    setLoading(false);
 
+    alert(
+      error.response?.data?.message || "Something went wrong"
+    );
+  }
+};
   return (
     <div className="auth-container">
       <div className="auth-box">

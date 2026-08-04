@@ -1,28 +1,32 @@
 require("dotenv").config();
 
-const tokenRoutes = require("./routes/tokenRoutes");
-const authRoutes = require("./routes/authRoutes");
 const express = require("express");
 const cors = require("cors");
+
 const connectDB = require("./config/db");
+const authRoutes = require("./routes/authRoutes");
+const tokenRoutes = require("./routes/tokenRoutes");
 
 const app = express();
 
-console.log(process.env.MONGO_URI);
+// Connect MongoDB
 connectDB();
 
+// Middlewares
 app.use(cors());
 app.use(express.json());
 
+// Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/token", tokenRoutes);
 
+// Test Route
 app.get("/", (req, res) => {
   res.send("QueueLess Pro Backend Running");
 });
 
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+  console.log(`🚀 Server running on port ${PORT}`);
 });

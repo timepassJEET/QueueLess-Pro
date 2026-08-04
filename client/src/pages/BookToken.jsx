@@ -23,6 +23,7 @@ function BookToken() {
   const [service, setService] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const user = JSON.parse(localStorage.getItem("user"));
   const handleGenerateToken = async () => {
   if (!organization || !service) {
     alert("Please select organization and service");
@@ -37,8 +38,10 @@ function BookToken() {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
       },
       body: JSON.stringify({
+        name: user.name,
         organization,
         service,
       }),
@@ -53,6 +56,10 @@ function BookToken() {
 
   if (data.success) {
     console.log(data.token);
+    localStorage.setItem(
+  "latestToken",
+  JSON.stringify(data.token)
+);
     navigate("/dashboard");
   }
 };
@@ -67,7 +74,11 @@ function BookToken() {
             <FaHospital />
       </div>
 
-      <h2>Book Your Token</h2>
+          <h2>🎫 Book Your Token</h2>
+
+          <p className="book-subtitle">
+            Select your organization and service to generate a digital queue token.
+          </p>
 
           <select
             value={organization}
@@ -94,9 +105,15 @@ function BookToken() {
               ))}
             </select>
           )}
+          {organization && service && (
+            <div className="wait-box">
+              <h3>⏳ Estimated Waiting Time</h3>
+              <p>Approximately 10 - 15 Minutes</p>
+            </div>
+          )}
 
           <button onClick={handleGenerateToken} disabled={loading}>
-            {loading ? "Generating..." : "Generate Token →"}
+            {loading ? "Generating Token..." : "🎫 Generate Token"}
           </button>
         </div>
       </div>
